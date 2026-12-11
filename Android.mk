@@ -15,6 +15,8 @@ ifeq ($(BOARD_USE_KHRONOS_OMX_HEADER), false)
 ifeq ($(PLATFORM_VERSION),4.0.4)
 # ICS: OpenMAX IL headers live in frameworks/base
 ANDROID_MEDIA_INC := $(TOP)/frameworks/base/include/media/stagefright
+# <media/hardware/*.h> wrappers for the ICS locations
+ANDROID_MEDIA_COMPAT_INC := $(TOP)/hardware/samsung_slsi/openmax/include/ics_compat
 else
 ANDROID_MEDIA_INC := $(TOP)/frameworks/native/include/media
 endif
@@ -37,8 +39,11 @@ include $(EXYNOS_OMX_COMPONENT)/common/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/dec/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/dec/h264/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/dec/mpeg4/Android.mk
+# ICS's OMX_Video.h has no OMX_VIDEO_CodingVP8 (it decodes VP8 in software)
 ifeq ($(TARGET_BOARD_PLATFORM),exynos5)
+ifneq ($(PLATFORM_VERSION),4.0.4)
 include $(EXYNOS_OMX_COMPONENT)/video/dec/vp8/Android.mk
+endif
 endif
 include $(EXYNOS_OMX_COMPONENT)/video/dec/mpeg2/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/dec/vc1/Android.mk

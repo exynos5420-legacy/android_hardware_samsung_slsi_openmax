@@ -654,6 +654,9 @@ OMX_ERRORTYPE Exynos_OSAL_SetPrependSPSPPSToIDR(
     OMX_PTR pComponentParameterStructure,
     OMX_PTR pbPrependSpsPpsToIdr)
 {
+#ifdef EXYNOS_OMX_ICS
+    return OMX_ErrorUnsupportedIndex;
+#else
     OMX_ERRORTYPE                    ret        = OMX_ErrorNone;
     PrependSPSPPSToIDRFramesParams  *pANBParams = (PrependSPSPPSToIDRFramesParams *)pComponentParameterStructure;
     ret = Exynos_OMX_Check_SizeVersion(pANBParams, sizeof(PrependSPSPPSToIDRFramesParams));
@@ -666,6 +669,7 @@ OMX_ERRORTYPE Exynos_OSAL_SetPrependSPSPPSToIDR(
 
 EXIT:
     return ret;
+#endif
 }
 
 OMX_COLOR_FORMATTYPE Exynos_OSAL_Hal2OMXPixelFormat(
