@@ -12,7 +12,12 @@ BOARD_USE_ANB := true
 BOARD_USE_KHRONOS_OMX_HEADER := false
 
 ifeq ($(BOARD_USE_KHRONOS_OMX_HEADER), false)
+ifeq ($(PLATFORM_VERSION),4.0.4)
+# ICS: OpenMAX IL headers live in frameworks/base
+ANDROID_MEDIA_INC := $(TOP)/frameworks/base/include/media/stagefright
+else
 ANDROID_MEDIA_INC := $(TOP)/frameworks/native/include/media
+endif
 endif
 
 EXYNOS_OMX_TOP := $(LOCAL_PATH)

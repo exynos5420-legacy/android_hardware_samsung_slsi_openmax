@@ -43,8 +43,18 @@ LOCAL_MODULE := libExynosOMX_Resourcemanager
 
 LOCAL_CFLAGS :=
 
+ifeq ($(PLATFORM_VERSION),4.0.4)
+# ICS: build just the OSAL parts the resource manager uses (memory, mutex,
+# log); OSAL's Android glue needs KitKat graphics APIs
+LOCAL_SRC_FILES += \
+	../../osal/Exynos_OSAL_Memory.c \
+	../../osal/Exynos_OSAL_Mutex.c \
+	../../osal/Exynos_OSAL_Log.c
+LOCAL_SHARED_LIBRARIES := libcutils libutils liblog
+else
 LOCAL_STATIC_LIBRARIES := libExynosOMX_OSAL
 LOCAL_SHARED_LIBRARIES := libcutils libutils
+endif
 
 LOCAL_C_INCLUDES := \
 	$(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include \
