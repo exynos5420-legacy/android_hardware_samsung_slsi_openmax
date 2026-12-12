@@ -45,8 +45,11 @@ ifeq ($(filter 4.0.4 2.3.%,$(PLATFORM_VERSION)),)
 include $(EXYNOS_OMX_COMPONENT)/video/dec/vp8/Android.mk
 endif
 endif
+# MPEG2 and VC1/WMV need newer V4L2 headers than GB has (and no GB player uses them)
+ifeq ($(filter 2.3.%,$(PLATFORM_VERSION)),)
 include $(EXYNOS_OMX_COMPONENT)/video/dec/mpeg2/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/dec/vc1/Android.mk
+endif
 
 include $(EXYNOS_OMX_COMPONENT)/video/enc/Android.mk
 include $(EXYNOS_OMX_COMPONENT)/video/enc/h264/Android.mk
