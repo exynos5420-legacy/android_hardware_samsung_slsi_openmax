@@ -36,6 +36,7 @@ typedef enum _MEMORY_TYPE
     SECURE_MEMORY = 0x01,
     SYSTEM_MEMORY = 0x02,
     CONTIG_MEMORY = 0x03,
+    CACHED_MEMORY = 0x04,  /* system heap, cached: CPU-only buffers */
 } MEMORY_TYPE;
 
 #ifdef __cplusplus

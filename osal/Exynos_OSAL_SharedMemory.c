@@ -186,6 +186,10 @@ OMX_PTR Exynos_OSAL_SharedMemory_Alloc(OMX_HANDLETYPE handle, OMX_U32 size, MEMO
         flag = 0;
 #endif
         break;
+    case CACHED_MEMORY:
+        mask = ION_HEAP_SYSTEM_MASK;
+        flag = ION_FLAG_CACHED;
+        break;
     case CONTIG_MEMORY:
         mask = ION_HEAP_EXYNOS_CONTIG_MASK;
         flag = ION_EXYNOS_MFC_INPUT_MASK;

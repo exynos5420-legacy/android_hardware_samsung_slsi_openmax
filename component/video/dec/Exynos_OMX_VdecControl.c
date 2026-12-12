@@ -202,6 +202,12 @@ OMX_ERRORTYPE Exynos_OMX_AllocateBuffer(
     } else if ((nPortIndex == OUTPUT_PORT_INDEX) &&
                (pExynosPort->bufferProcessType & BUFFER_SHARE)) {
         mem_type = NORMAL_MEMORY;
+    } else if ((nPortIndex == OUTPUT_PORT_INDEX) &&
+               (pExynosPort->bufferProcessType & BUFFER_COPY)) {
+        /* copy mode: the CSC writes these and the client reads them, both
+         * on the CPU, so they can be cached (decoding into uncached memory
+         * made the software renderer's reads very slow) */
+        mem_type = CACHED_MEMORY;
     }
 
     temp_buffer = Exynos_OSAL_SharedMemory_Alloc(pVideoDec->hSharedMemory, nSizeBytes, mem_type);
