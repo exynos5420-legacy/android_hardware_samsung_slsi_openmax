@@ -36,7 +36,9 @@
 #include "Exynos_OMX_Basecomponent.h"
 
 #define MAX_VIDEO_INPUTBUFFER_NUM           5
-#define MAX_VIDEO_OUTPUTBUFFER_NUM          2
+/* GB: copy-mode output with the renderer holding one: 2 serialised decode,
+ * CSC and render (1080p stutter); 6 lets the MFC run ahead */
+#define MAX_VIDEO_OUTPUTBUFFER_NUM          6
 
 #define DEFAULT_FRAME_WIDTH                 176
 #define DEFAULT_FRAME_HEIGHT                144
