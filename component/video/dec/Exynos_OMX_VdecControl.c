@@ -1293,6 +1293,9 @@ OMX_ERRORTYPE Exynos_OMX_VideoDecodeSetParameter(
             case OMX_SEC_COLOR_FormatNV12Tiled:
                 pExynosOutputPort->portDefinition.nBufferSize = (width * height * 3) / 2;
                 break;
+            case OMX_COLOR_Format16bitRGB565:  /* GScaler output (GB) */
+                pExynosOutputPort->portDefinition.nBufferSize = width * height * 2;
+                break;
             default:
                 Exynos_OSAL_Log(EXYNOS_LOG_ERROR, "Color format is not support!! use default YUV size!!");
                 ret = OMX_ErrorUnsupportedSetting;

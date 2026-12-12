@@ -287,6 +287,9 @@ void Exynos_OSAL_GetPlaneSize(
     case OMX_COLOR_Format32bitBGRA8888:
         nPlaneSize[0] = nWidth * nHeight * 4;
         break;
+    case OMX_COLOR_Format16bitRGB565:
+        nPlaneSize[0] = nWidth * nHeight * 2;
+        break;
     default:
         break;
     }
